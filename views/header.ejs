@@ -1,0 +1,18 @@
+<header id="hero">
+    <h1>Minbitt's Official Website</h1>
+    <nav>
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <ul class="menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/gallery">Gallery</a></li>
+            <li><a href="/merch">Merch</a></li>
+            <li><a href="/socials">Socials</a></li>
+        </ul>
+    </nav>
+</header>
+<script>
+    function toggleMenu() {
+        const menu = document.querySelector('.menu');
+        menu.classList.toggle('show');
+    }
+</script>

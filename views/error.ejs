@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error <%= error %> | Minbitt</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?display=swap&amp;family=Fredoka+One:ital,wght@0,400;1,400&amp;family=Inter:ital,wght@0,500;1,500" rel="stylesheet" type="text/css">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <%- include('header') %>
+
+<main>
+    <article class="center" id="top">
+        <h1>Error <%= error %></h1>
+
+        <% if (error === 404) { %>
+            <p class="discription-top">The page you are looking for does not exist.</p>
+        <% } else if (error === 500) { %>
+            <p class="discription-top">Something went wrong on our end.</p>
+        <% } else if (error === 502 || error === 503) { %>
+            <p class="discription-top">The server is currently overloaded.</p>
+        <% } else { %>
+            <p class="discription-top">An unexpected error occurred.</p>
+        <% } %>
+        <p class="discription-bottom">Please try again later or contact us if the problem persists.</p>
+    </article>
+
+    <img
+        class="article"
+        <% if (error === 502 || error === 503) { %>
+            src="https://yt3.ggpht.com/Q6mBV7m_kpiUwCg9jx2WpWsSjUOEvCW91vXVbgKFU0TbGN7LzhBQ7G7iR5AQ-W_S9zNysc1ARTkeKQ=s670-rw-nd-v1"
+        <% } else { %>
+            src="https://yt3.ggpht.com/OFUAAbERVwp95Ea7HmVw7AOARAbVMPkKGLfBdwAfNFDhuNn6z-GVboATVbhdt9wuqnvYZ1mSFv_nFA=s800-rw-nd-v1"
+        <% } %>
+        alt="minbitt-says"
+    >
+
+</main>
+
+    <%- include('footer') %>
+</body>
+</html>
